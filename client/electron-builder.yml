@@ -1,0 +1,54 @@
+# Additional electron-builder configuration
+# This ensures node_modules are properly copied and not packed into asar
+
+appId: com.nectme.app
+productName: NectMe
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - node_modules/**/*
+  - package.json
+
+# CRITICAL: Disable asar to allow native modules to work properly
+asar: false
+
+# Don't unpack anything since we're not using asar
+asarUnpack: []
+
+# Ensure all native modules are included
+extraResources: []
+
+# Windows specific
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+
+# macOS specific
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.icns
+  category: public.app-category.games
+
+# Linux specific
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: build/icon.png
+  category: Game
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
